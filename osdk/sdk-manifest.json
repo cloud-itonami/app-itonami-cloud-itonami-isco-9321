@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-932-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco9321",
+  "ontologySha256": "2208b6ec4ae0711a52bbbd0507739e07d5335cadb1a4cb32d0fe4a9269b0b7a9",
+  "ontologyMetadataSha256": "53023e7c3165243c13424ac2f7323b3487d4887fe2196fd4be2b2524e0c3e553",
+  "sdkTreeSha256": "4213d04e444c13c74385ea493f69c9735e6b1e611ffda11e90ad68826b132388",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "501ebf0ff4af39e748dd2a8be7fa179d9394ef79e00fa0babe62288d90caf4e1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "6c937dbde28154f317243bd35d18b5425d1d61d93fdd2347afb92a26de98cf8b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "929a5bc2e41f146d80215fff590cb31be6dc5ab20de2cf384c27665741aaff0e"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGatedAction.ts",
+      "sha256": "0b23f88a389a82f62021d19f8e2e6c4593c724620376541a8bd2132fb9fa7a54"
+    },
+    {
+      "path": "sdk/ontology/actions/printShippingLabel.ts",
+      "sha256": "8dbc3571b307eff9c0fba5e6384b595cfadd496631114cd6ea16fa6deaa17cb4"
+    },
+    {
+      "path": "sdk/ontology/actions/proposePackingAction.ts",
+      "sha256": "9211c05744b8d99b5323298f796b8607feaec055318ec1349d1d06370883d8d4"
+    },
+    {
+      "path": "sdk/ontology/actions/rejectGatedAction.ts",
+      "sha256": "ce8615bdaedec7dbbba529839d3e986df53bf3b9fca02aa183206bbfc2af99e9"
+    },
+    {
+      "path": "sdk/ontology/actions/sealAuditEntry.ts",
+      "sha256": "a4be564f8266f7f21efdc3bab9d1863ee4c981dfef8e0150e0d091f052420389"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "43fb1f03acbeec7268a7d7dc5c3c501a43bf915794beaa7d2cc40361c504cf20"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "50f4fd6811db437406cb8ed48043996a8e7389a4aca34f52af67aa4749858cc1"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "39b4a8a225e51fa613d025db5278bd3c596ccf72c42d1254084f8ed002c63476"
+    },
+    {
+      "path": "sdk/ontology/objects/FulfillmentOrder.ts",
+      "sha256": "a56de70ec8484a5b8f52ca4877b8cb8bd7316d635a816adc0cd2cb7df8f2d9b5"
+    },
+    {
+      "path": "sdk/ontology/objects/PackingActor.ts",
+      "sha256": "586c661a9202552dd71c145af32f4e9f166c3bf8ce8cae0bf750349070d84e60"
+    },
+    {
+      "path": "sdk/ontology/objects/PackingFulfillmentGovernor.ts",
+      "sha256": "b8977a3f6c7e8700609d76ffb7e1308331f8e07a1d8e6eb08cb85712a92b7864"
+    },
+    {
+      "path": "sdk/ontology/objects/PackingStation.ts",
+      "sha256": "248ae6e08887d7bc85902b2c007c0758290eff116437611e854a56554c9d681a"
+    },
+    {
+      "path": "sdk/ontology/objects/ShippingLabel.ts",
+      "sha256": "1667048e7a32fcf1a1feb91ae91ddd4598972b70e78d146344e8382b2cb22c95"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
