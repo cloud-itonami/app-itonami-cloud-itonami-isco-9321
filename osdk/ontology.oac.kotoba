@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-9321
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.packingfulfillmentisco9321.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-9321")
+  (:iri-base "https://itonami.cloud/ns/packing-fulfillment-isco-9321#")
+
+  (class :packing-fulfillment-isco-9321/PackingStation
+    (:extends [:kotoba/Resource])
+    (:implements [:packing-fulfillment-isco-9321/DomainGovernedArtifact])
+    (:primary-key :packing-fulfillment-isco-9321/entityId)
+    (:required [:packing-fulfillment-isco-9321/entityId :packing-fulfillment-isco-9321/stationCode :packing-fulfillment-isco-9321/robotModel :packing-fulfillment-isco-9321/isOperational :packing-fulfillment-isco-9321/lastCalibration])
+    (:invariant "For every PackingFulfillmentGovernor, if an action's orderValue exceeds valueCeiling, then a corresponding AuditLedgerEntry with eventCode S")
+    (:meaning "Enforces that no high-value or safety-critical packing action executes without human sign-off recorded in the audit ledger."))
+
+  (class :packing-fulfillment-isco-9321/FulfillmentOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:packing-fulfillment-isco-9321/DomainGovernedArtifact])
+    (:primary-key :packing-fulfillment-isco-9321/entityId)
+    (:required [:packing-fulfillment-isco-9321/entityId :packing-fulfillment-isco-9321/orderNumber :packing-fulfillment-isco-9321/orderValue :packing-fulfillment-isco-9321/itemCount :packing-fulfillment-isco-9321/placedAt :packing-fulfillment-isco-9321/status])
+    (:invariant "For every PackingActor where isGated is true, no PackingStation may receive a direct command from the actor without an intervening PackingFu")
+    (:meaning "Ensures the PackingActor cannot directly dispatch hardware to the PackingStation; all actions must pass through the governor."))
+
+  (class :packing-fulfillment-isco-9321/PackingActor
+    (:extends [:kotoba/Resource])
+    (:implements [:packing-fulfillment-isco-9321/DomainGovernedArtifact])
+    (:primary-key :packing-fulfillment-isco-9321/entityId)
+    (:required [:packing-fulfillment-isco-9321/entityId :packing-fulfillment-isco-9321/actorId :packing-fulfillment-isco-9321/proposedActionCount :packing-fulfillment-isco-9321/lastActiveAt :packing-fulfillment-isco-9321/isGated])
+    (:invariant "For every AuditLedgerEntry where isImmutable is true, no subsequent write operation may modify any property of that entry.")
+    (:meaning "Guarantees that once an AuditLedgerEntry is sealed, it cannot be altered or deleted."))
+
+  (class :packing-fulfillment-isco-9321/PackingFulfillmentGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:packing-fulfillment-isco-9321/DomainGovernedArtifact])
+    (:primary-key :packing-fulfillment-isco-9321/entityId)
+    (:required [:packing-fulfillment-isco-9321/entityId :packing-fulfillment-isco-9321/governorId :packing-fulfillment-isco-9321/valueCeiling :packing-fulfillment-isco-9321/totalGatedActions :packing-fulfillment-isco-9321/lastPolicyUpdate])
+    (:invariant "For every PackingStation where isOperational is true, lastCalibration must be within 24 hours of the current timestamp.")
+    (:meaning "Prevents the packing-station robot from processing orders if its sensors have not been calibrated within the required interval."))
+
+  (class :packing-fulfillment-isco-9321/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:packing-fulfillment-isco-9321/DomainGovernedArtifact])
+    (:primary-key :packing-fulfillment-isco-9321/entityId)
+    (:required [:packing-fulfillment-isco-9321/entityId :packing-fulfillment-isco-9321/eventCode :packing-fulfillment-isco-9321/recordedAt :packing-fulfillment-isco-9321/isImmutable :packing-fulfillment-isco-9321/operatorId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable record of a governance decision or fulfillment event in the audit ledger."))
+
+  (class :packing-fulfillment-isco-9321/ShippingLabel
+    (:extends [:kotoba/Resource])
+    (:implements [:packing-fulfillment-isco-9321/DomainGovernedArtifact])
+    (:primary-key :packing-fulfillment-isco-9321/entityId)
+    (:required [:packing-fulfillment-isco-9321/entityId :packing-fulfillment-isco-9321/trackingNumber :packing-fulfillment-isco-9321/carrierCode :packing-fulfillment-isco-9321/printedAt :packing-fulfillment-isco-9321/weightGrams])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A shipping label printed by the packing-station robot for a fulfilled order."))
+
+  (relation :packing-fulfillment-isco-9321/stationProcessesOrder
+    (:from :packing-fulfillment-isco-9321/PackingStation)
+    (:to :packing-fulfillment-isco-9321/FulfillmentOrder)
+    (:foreign-key :packing-fulfillment-isco-9321/entityId))
+
+  (relation :packing-fulfillment-isco-9321/actorProposesToGovernor
+    (:from :packing-fulfillment-isco-9321/PackingActor)
+    (:to :packing-fulfillment-isco-9321/PackingFulfillmentGovernor)
+    (:foreign-key :packing-fulfillment-isco-9321/entityId))
+
+  (relation :packing-fulfillment-isco-9321/governorRecordsAudit
+    (:from :packing-fulfillment-isco-9321/PackingFulfillmentGovernor)
+    (:to :packing-fulfillment-isco-9321/AuditLedgerEntry)
+    (:foreign-key :packing-fulfillment-isco-9321/entityId))
+
+  (relation :packing-fulfillment-isco-9321/orderReceivesLabel
+    (:from :packing-fulfillment-isco-9321/FulfillmentOrder)
+    (:to :packing-fulfillment-isco-9321/ShippingLabel)
+    (:foreign-key :packing-fulfillment-isco-9321/entityId))
+
+  (relation :packing-fulfillment-isco-9321/actorExecutesAtStation
+    (:from :packing-fulfillment-isco-9321/PackingActor)
+    (:to :packing-fulfillment-isco-9321/PackingStation)
+    (:foreign-key :packing-fulfillment-isco-9321/entityId))
+
+  (action :packing-fulfillment-isco-9321/propose-packing-action
+    (:target :packing-fulfillment-isco-9321/PackingActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a proposed packing action from the actor to the governor for gating review."))
+
+  (action :packing-fulfillment-isco-9321/approve-gated-action
+    (:target :packing-fulfillment-isco-9321/PackingFulfillmentGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Human sign-off to approve a high-value or safety-critical action proposed by the actor."))
+
+  (action :packing-fulfillment-isco-9321/reject-gated-action
+    (:target :packing-fulfillment-isco-9321/PackingFulfillmentGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Human sign-off to reject a gated action, preventing the packing station from executing it."))
+
+  (action :packing-fulfillment-isco-9321/print-shipping-label
+    (:target :packing-fulfillment-isco-9321/ShippingLabel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger the packing-station robot to print a shipping label for a fulfilled order."))
+
+  (action :packing-fulfillment-isco-9321/seal-audit-entry
+    (:target :packing-fulfillment-isco-9321/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an audit ledger entry as immutable, preventing further modification."))
+
+)
