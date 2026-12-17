@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FulfillmentOrder } from './FulfillmentOrder.js';
+import type { Isco9321SchemeEntry } from './Isco9321SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ShippingLabel {
+export namespace Isco9321Receipt {
   export type PropertyKeys =
-    | 'carrierCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'printedAt'
-    | 'trackingNumber'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'weightGrams';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly labeledOrder: $SingleLinkAccessor<FulfillmentOrder>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco9321SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CarrierCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly carrierCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +58,6 @@ export namespace ShippingLabel {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,15 +70,39 @@ export namespace ShippingLabel {
     /**
      *   property status: active
      *
-     *   display name: 'PrintedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly printedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrackingNumber'
+     *   display name: 'ReceiptId'
      */
-    readonly trackingNumber: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,41 +118,41 @@ export namespace ShippingLabel {
     /**
      *   property status: active
      *
-     *   display name: 'WeightGrams'
+     *   display name: 'VerifiedAt'
      */
-    readonly weightGrams: $PropType['double'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ShippingLabel, ShippingLabel.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9321Receipt, Isco9321Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShippingLabel.Props = keyof ShippingLabel.Props,
-  > = $Osdk.Instance<ShippingLabel, OPTIONS, K>;
+    K extends keyof Isco9321Receipt.Props = keyof Isco9321Receipt.Props,
+  > = $Osdk.Instance<Isco9321Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShippingLabel.Props = keyof ShippingLabel.Props,
+    K extends keyof Isco9321Receipt.Props = keyof Isco9321Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ShippingLabel extends $ObjectTypeDefinition {
+export interface Isco9321Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ShippingLabel';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco9321Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ShippingLabel.ObjectSet;
-    props: ShippingLabel.Props;
-    linksType: ShippingLabel.Links;
-    strictProps: ShippingLabel.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ShippingLabel';
-    description: 'A shipping label printed by the packing-station robot for a fulfilled order.';
-    displayName: 'Shipping Label';
+    objectSet: Isco9321Receipt.ObjectSet;
+    props: Isco9321Receipt.Props;
+    linksType: Isco9321Receipt.Links;
+    strictProps: Isco9321Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco9321Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-9321.';
+    displayName: 'ISCO-9321 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,24 @@ export interface ShippingLabel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      labeledOrder: $ObjectMetadata.Link<FulfillmentOrder, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco9321SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CarrierCode'
+       *   display name: 'CanonicalTargetId'
        */
-      carrierCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +193,6 @@ export interface ShippingLabel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,15 +205,39 @@ export interface ShippingLabel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PrintedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      printedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrackingNumber'
+       *   display name: 'ReceiptId'
        */
-      trackingNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,25 +253,25 @@ export interface ShippingLabel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WeightGrams'
+       *   display name: 'VerifiedAt'
        */
-      weightGrams: $PropertyDef<'double', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ShippingLabel';
+    rid: 'ri.Isco9321Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ShippingLabel = {
+export const Isco9321Receipt = {
   type: 'object',
-  apiName: 'ShippingLabel',
+  apiName: 'Isco9321Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ShippingLabel',
+    rid: 'ri.Isco9321Receipt',
   },
-} satisfies ShippingLabel & { internalDoNotUseMetadata: { rid: string } } as ShippingLabel;
+} satisfies Isco9321Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco9321Receipt;
